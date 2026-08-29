@@ -1,0 +1,26 @@
+[project]
+name = "mybpe"
+version = "0.1.0"
+description = "从零实现的字节级 BPE 分词器（训练 + 编码），词表格式与 tiktoken 互操作"
+requires-python = ">=3.9"
+dependencies = [
+    # 标准库 re 不支持 \p{L} 等 Unicode 属性类，预切分正则必须用 regex 包
+    "regex",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    # 仅用于对拍验证与加载 OpenAI 公开词表，mybpe 本体不依赖它
+    "tiktoken",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
